@@ -1,0 +1,70 @@
+// 支持的语言列表
+export const LANGUAGES = [
+  { id: 'python', label: 'Python', monacoId: 'python' },
+  { id: 'javascript', label: 'JavaScript', monacoId: 'javascript' },
+  { id: 'typescript', label: 'TypeScript', monacoId: 'typescript' },
+  { id: 'java', label: 'Java', monacoId: 'java' },
+  { id: 'cpp', label: 'C++', monacoId: 'cpp' },
+  { id: 'c', label: 'C', monacoId: 'c' },
+  { id: 'go', label: 'Go', monacoId: 'go' },
+  { id: 'rust', label: 'Rust', monacoId: 'rust' },
+  { id: 'html', label: 'HTML', monacoId: 'html' },
+  { id: 'css', label: 'CSS', monacoId: 'css' },
+  { id: 'sql', label: 'SQL', monacoId: 'sql' },
+  { id: 'shell', label: 'Shell', monacoId: 'shell' },
+  { id: 'json', label: 'JSON', monacoId: 'json' },
+  { id: 'markdown', label: 'Markdown', monacoId: 'markdown' },
+  { id: 'auto', label: '自动检测', monacoId: 'plaintext' },
+]
+
+// 功能配置
+export const FEATURES = [
+  {
+    id: 'review',
+    label: '代码审查',
+    description: '分析代码质量、安全性和最佳实践',
+    endpoint: '/api/code/review',
+    needsCode: true,
+    needsPrompt: false,
+  },
+  {
+    id: 'explain',
+    label: '代码解释',
+    description: '逐行解释代码逻辑和设计思路',
+    endpoint: '/api/code/explain',
+    needsCode: true,
+    needsPrompt: false,
+  },
+  {
+    id: 'refactor',
+    label: '代码重构',
+    description: '优化代码结构、提升可读性和性能',
+    endpoint: '/api/code/refactor',
+    needsCode: true,
+    needsPrompt: false,
+  },
+  {
+    id: 'bugfix',
+    label: 'Bug 检测',
+    description: '查找潜在 Bug 和逻辑错误',
+    endpoint: '/api/code/bugfix',
+    needsCode: true,
+    needsPrompt: false,
+  },
+  {
+    id: 'generate',
+    label: '代码生成',
+    description: '根据描述生成完整代码',
+    endpoint: '/api/code/generate',
+    needsCode: false,
+    needsPrompt: true,
+  },
+  {
+    id: 'chat',
+    label: 'AI 对话',
+    description: '多轮对话，随时提问编程问题',
+    endpoint: '/api/chat/completions',
+    needsCode: false,
+    needsPrompt: false,
+  },
+]
