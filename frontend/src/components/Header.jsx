@@ -1,4 +1,4 @@
-import { Code2, Zap } from 'lucide-react'
+import { Code2, Zap, Globe, Server } from 'lucide-react'
 
 export default function Header({ history }) {
   return (
@@ -15,7 +15,11 @@ export default function Header({ history }) {
       <div className="flex items-center gap-4">
         <div className="flex items-center gap-1.5 text-xs text-gray-500">
           <Zap size={12} className="text-green-400" />
-          <span>Powered by Ollama</span>
+          <span>支持 7 个 AI 服务</span>
+        </div>
+        <div className="flex items-center gap-1.5 text-xs text-gray-500">
+          <Globe size={12} className="text-blue-400" />
+          <span className="hidden md:block">Ollama / SiliconFlow / Groq / DeepSeek / 智谱 / 通义 / OpenAI</span>
         </div>
         {history.length > 0 && (
           <span className="text-xs text-gray-600">

@@ -3,7 +3,7 @@ import { Send, Loader2, Bot, User } from 'lucide-react'
 import ReactMarkdown from 'react-markdown'
 import { useApi } from '../hooks/useApi'
 
-export default function ChatPanel() {
+export default function ChatPanel({ provider, model }) {
   const [messages, setMessages] = useState([
     {
       role: 'assistant',
@@ -26,6 +26,8 @@ export default function ChatPanel() {
 
     const res = await callApi('/api/chat/completions', {
       messages: [...messages, userMsg].map(m => ({ role: m.role, content: m.content })),
+      provider,
+      model: model || undefined,
     })
 
     if (res?.reply) {

@@ -5,6 +5,7 @@ import CodeEditor from './components/CodeEditor'
 import ResultPanel from './components/ResultPanel'
 import ChatPanel from './components/ChatPanel'
 import PromptInput from './components/PromptInput'
+import ProviderSelector from './components/ProviderSelector'
 import { FEATURES } from './utils/languages'
 import { useApi } from './hooks/useApi'
 
@@ -14,6 +15,8 @@ export default function App() {
   const [language, setLanguage] = useState('python')
   const [result, setResult] = useState('')
   const [history, setHistory] = useState([])
+  const [provider, setProvider] = useState('ollama')
+  const [model, setModel] = useState('')
   const { callApi, loading, error } = useApi()
 
   const feature = FEATURES.find(f => f.id === activeFeature)
@@ -32,15 +35,15 @@ export default function App() {
     }
 
     const body = feature.needsCode
-      ? { code, language, extra }
-      : { prompt: extra, language, extra: code }
+      ? { code, language, extra, provider, model: model || undefined }
+      : { prompt: extra, language, extra: code, provider, model: model || undefined }
 
     const res = await callApi(feature.endpoint, body)
     if (res) {
       const output = res.result || res.reply || ''
       setResult(output)
       setHistory(prev => [
-        { feature: feature.id, code: code.slice(0, 200), result: output.slice(0, 200), time: new Date() },
+        { feature: feature.id, code: code.slice(0, 200), result: output.slice(0, 200), time: new Date(), provider },
         ...prev.slice(0, 19),
       ])
     }
@@ -52,8 +55,21 @@ export default function App() {
       <div className="flex flex-1 overflow-hidden">
         <Sidebar active={activeFeature} onChange={setActiveFeature} />
         <main className="flex-1 flex flex-col overflow-hidden">
+          {/* Provider 选择栏 */}
+          <div className="flex items-center justify-between px-4 py-2 border-b border-gray-800 bg-gray-900/30">
+            <ProviderSelector
+              provider={provider}
+              model={model}
+              onProviderChange={setProvider}
+              onModelChange={setModel}
+            />
+            <span className="text-xs text-gray-600">
+              {provider === 'ollama' ? '本地推理' : '云端 API'}
+            </span>
+          </div>
+
           {isChat ? (
-            <ChatPanel />
+            <ChatPanel provider={provider} model={model} />
           ) : (
             <>
               {feature.needsCode && (

@@ -1,24 +1,22 @@
 """AI 对话路由 — 多轮对话"""
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter
 from pydantic import BaseModel
 from typing import List
-import httpx
+from providers import chat_completion_multi, list_providers
 
 router = APIRouter()
 
-OLLAMA_URL = "http://localhost:11434/api/chat"
-DEFAULT_MODEL = "mimo-v2.5"
-
 
 class Message(BaseModel):
-    role: str  # "user" 或 "assistant"
+    role: str
     content: str
 
 
 class ChatRequest(BaseModel):
     messages: List[Message]
-    model: str = DEFAULT_MODEL
+    provider: str = "ollama"
+    model: str | None = None
 
 
 @router.post("/completions")
@@ -27,19 +25,11 @@ async def chat_completions(req: ChatRequest):
     messages = [{"role": "system", "content": "你是 CodePilot，一个专业的 AI 编程助手。用中文回答，简洁高效。"}]
     messages += [{"role": m.role, "content": m.content} for m in req.messages]
 
-    payload = {
-        "model": req.model,
-        "messages": messages,
-        "stream": False,
-    }
+    reply = await chat_completion_multi(req.provider, req.model, messages)
+    return {"reply": reply}
 
-    try:
-        async with httpx.AsyncClient(timeout=120.0) as client:
-            resp = await client.post(OLLAMA_URL, json=payload)
-            resp.raise_for_status()
-            reply = resp.json()["message"]["content"]
-            return {"reply": reply}
-    except httpx.ConnectError:
-        raise HTTPException(status_code=503, detail="无法连接 Ollama 服务")
-    except Exception as e:
-        raise HTTPException(status_code=500, detail=str(e))
+
+@router.get("/providers")
+async def get_providers():
+    """获取所有可用 provider 列表"""
+    return await list_providers()
